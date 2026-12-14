@@ -44,6 +44,36 @@
 - 单实例锁、窗口位置/尺寸/设置持久化、显示器断开后位置回退、光标 `pointer / default / grabbing` 正确显示。
 - 开机自启：Windows 登录触发计划任务 `BabataPetAssistant`，macOS `LoginItem`。
 
+## 形态展示
+
+以下图片均为桌面实机运行截图（透明置顶窗口叠加在壁纸上），展示两位助手在待机、移动、互动等状态下的外观。红点角标为逾期待办数量，文字气泡为透明花体提示。
+
+### 灵霜 · 冰蓝灵猫
+
+| 形态 | 展示 |
+| --- | --- |
+| **待机 + 提醒气泡**：静立于桌面，头顶透明花体气泡轮播待办提醒，右下角红点为逾期待办数。 | ![灵霜待机与提醒气泡](docs/images/01-lingshuang-idle-bubble.jpg) |
+| **待机特写 / 环视**：白毛蓝纹、冰蓝大眼，鼠标靠近时会触发 16 方向环视。 | ![灵霜待机特写](docs/images/02-lingshuang-idle-closeup.jpg) |
+
+### 巴巴塔 · 星空机甲助理
+
+| 形态 | 展示 |
+| --- | --- |
+| **趴卧 / 滑翔**：双翼展开斜倚休憩，对应 `sleep` / `drag` 姿态。 | ![巴巴塔趴卧滑翔](docs/images/03-babata-rest-glide.jpg) |
+| **叉腰 + 毒舌吐槽**：`hip` 姿态，气泡为「毒舌机灵」风格台词。 | ![巴巴塔叉腰吐槽](docs/images/04-babata-hip-quip.jpg) |
+| **展翼飞行**：拖动时沿侧边飞行，松手惯性滑行，双翼张开。 | ![巴巴塔展翼飞行](docs/images/05-babata-fly.jpg) |
+| **傲娇抱胸 + 气泡**：`proud` 姿态，抱胸盘腿并配幽默文案。 | ![巴巴塔傲娇抱胸](docs/images/06-babata-proud-quip.jpg) |
+
+### 按图片定制桌宠外观
+
+> **桌宠支持根据图片进行定制。** 你可以参考上面的形态图片，上传或替换自己的图片，定制属于自己的桌宠外观——形象、姿态、台词与气泡文案均可替换。
+
+- **替换已有形象**：把新图片按状态放进 `assets/characters/<id>/pet/<state>/`（每状态 `frame_*.png`，从 `frame_001.png` 起顺序编号），保留 `character.json` 的 `canvas` 尺寸与透明背景。
+- **新增自己的形象**：完全照搬 [新增形象包](docs/ARCHITECTURE.md#6-新增一个形象包) 的目录结构，建一个 `assets/characters/<your-id>/`，重启后在托盘「切换助手形象」即可选用。
+- **换台词 / 吐槽**：每个状态的台词在 `assets/characters/<id>/bubbles/<state>.txt`，随机吐槽在 `assets/quips/<id>/*.txt`（一行一条）。
+- **校验**：改完运行 `npm run check`，会通过 G1 门禁检查各状态帧是否齐全、尺寸是否一致；再 `npm start` 即可看到定制效果。
+- **素材建议**：PNG 透明背景，主体居中、四周留白，避免边缘被裁；形象尺寸与 `character.json` 的 `canvas.width/height` 一致可获得最佳命中精度（贴轮廓交互依赖 Alpha 掩码）。
+
 ## 快速开始
 
 ```bash
@@ -80,7 +110,11 @@ babata-desktop-pet/
 │   └── tray/                托盘图标（macOS 用 template 图）
 ├── config/*.example.json    可复制为本地配置的模板
 ├── scripts/                 start / install-autostart.ps1 / check.js
-├── docs/                    使用指南、FAQ、架构说明
+├── docs/
+│   ├── images/              形态展示截图（README 图库引用）
+│   ├── INSTALL-USE.md       使用指南
+│   ├── FAQ.md               常见问题与故障排查
+│   └── ARCHITECTURE.md      架构与数据边界
 ├── electron-builder.config.js
 ├── LICENSE · NOTICE.md · CHANGELOG.md · CONTRIBUTING.md
 └── README.md
