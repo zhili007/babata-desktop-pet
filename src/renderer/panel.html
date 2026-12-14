@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: rgba(8,16,34,0.97);
+    color: #dceeff;
+    font: 13px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+  #wrap { display: flex; flex-direction: column; height: 100%; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px 10px; border-bottom: 1px solid rgba(90,200,255,0.28);
+    background: linear-gradient(90deg, rgba(30,60,120,0.55), rgba(20,30,70,0.2));
+  }
+  header .title { font-size: 14px; font-weight: 600; letter-spacing: .5px; }
+  header .title small { color: #7fb6e8; font-weight: 400; margin-left: 6px; font-size: 11px; }
+  header button {
+    background: transparent; border: 1px solid rgba(120,200,255,0.35); color: #a8d8ff;
+    border-radius: 6px; padding: 3px 9px; cursor: pointer; font-size: 11px;
+  }
+  header button:hover { background: rgba(90,180,255,0.16); }
+  #stat { padding: 8px 14px; font-size: 11px; color: #8fb8dd; border-bottom: 1px solid rgba(90,200,255,0.12); }
+  .bar { display: flex; gap: 6px; align-items: center; padding: 7px 14px; border-bottom: 1px solid rgba(90,200,255,0.1); }
+  .bar input[type=text], .bar input[type=date] {
+    background: rgba(20,40,80,0.6); border: 1px solid rgba(120,200,255,0.28); color: #dceeff;
+    border-radius: 6px; padding: 4px 7px; font-size: 11.5px; outline: none; min-width: 0;
+  }
+  .bar input:focus { border-color: rgba(120,210,255,0.7); }
+  #newTitle { flex: 1; }
+  #newDue { width: 118px; }
+  #newCat { width: 76px; }
+  #wbUrl { flex: 1; }
+  .bar button {
+    background: rgba(50,110,190,0.35); border: 1px solid rgba(120,200,255,0.35);
+    color: #cbe8ff; border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 11px; white-space: nowrap;
+  }
+  .bar button:hover { background: rgba(80,160,240,0.4); }
+  .bar.hidden { display: none; }
+  #msg { font-size: 10.5px; color: #ffc07a; padding: 0 14px; min-height: 0; }
+  #msg:not(:empty) { padding: 4px 14px; }
+  #tools { display: flex; gap: 10px; align-items: center; padding: 6px 14px; font-size: 11px; color: #8fb8dd; }
+  #tools label { cursor: pointer; }
+  #tools button { background: transparent; border: none; color: #7fb6e8; cursor: pointer; font-size: 11px; padding: 0; }
+  #tools button:hover { color: #cbe8ff; }
+  #list { flex: 1; overflow-y: auto; padding: 6px 10px 14px; }
+  #list::-webkit-scrollbar { width: 6px; }
+  #list::-webkit-scrollbar-thumb { background: rgba(100,180,240,0.35); border-radius: 3px; }
+  .group { margin: 10px 4px 4px; font-size: 11px; color: #6fa8d8; letter-spacing: 1px; }
+  .group b { color: #ffb0b0; font-weight: 600; }
+  .item {
+    padding: 8px 10px; margin: 5px 0; border-radius: 8px;
+    background: rgba(30,55,100,0.35); border: 1px solid rgba(90,160,230,0.16);
+    cursor: default;
+  }
+  .item:hover { background: rgba(45,80,140,0.5); }
+  .item.done .t { color: #7e9bb8; text-decoration: line-through; }
+  .item .t { font-size: 12.5px; word-break: break-word; }
+  .item .m { margin-top: 4px; font-size: 10.5px; color: #8fb0d0; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 4px; background: rgba(80,170,240,0.2); color: #a8dcff; margin-right: 5px; }
+  .due { color: #ffc07a; }
+  .overdue { color: #ff8a8a; }
+  .act {
+    float: right; background: rgba(40,90,160,0.35); border: 1px solid rgba(120,200,255,0.3);
+    color: #cbe8ff; border-radius: 5px; padding: 1px 7px; font-size: 10.5px; cursor: pointer; margin-left: 5px;
+  }
+  .act:hover { background: rgba(90,170,250,0.45); }
+  .empty { padding: 30px 10px; text-align: center; color: #7fa5c8; }
+  #foot { padding: 7px 14px; font-size: 10.5px; color: #6f93b8; border-top: 1px solid rgba(90,200,255,0.12); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div class="title">巴巴塔 · 待办清单<small>智能生命工作台</small></div>
+    <div><button id="refresh">刷新</button> <button id="conn">连接</button> <button id="close">关闭</button></div>
+  </header>
+  <div id="stat">连接工作台中…</div>
+  <div id="connbar" class="bar hidden">
+    <input type="text" id="wbUrl" placeholder="工作台地址，如 http://127.0.0.1:8900" />
+    <button id="wbSave">保存</button><button id="wbTest">测试</button>
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <input type="text" id="newTitle" placeholder="新增本地待办标题" maxlength="200" />
+    <input type="date" id="newDue" />
+    <input type="text" id="newCat" placeholder="分类" maxlength="40" />
+    <button id="add">添加</button>
+  </div>
+  <div id="tools">
+    <label><input type="checkbox" id="showDone" /> 显示已完成</label>
+    <button id="clearDone">清理本地完成</button>
+  </div>
+  <div id="list"></div>
+  <div id="foot">只读工作台 GET · 本地待办写在 runtime/todos.json · 点击形象可收起 · 拖动形象可飞行</div>
+</div>
+<script src="./panel.js"></script>
+</body>
+</html>

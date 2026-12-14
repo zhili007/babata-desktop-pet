@@ -1,0 +1,56 @@
+{
+  "id": "babata",
+  "displayName": "巴巴塔",
+  "description": "蓝紫星空机甲、青蓝双角与黑色机械翼的智能生命助理，毒舌机灵但靠谱。",
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "dragMode": "tilt",
+  "look": {
+    "mode": "frames",
+    "frames": 16
+  },
+  "animations": {
+    "drag": {
+      "fps": 8,
+      "loop": true,
+      "static": true,
+      "priority": 2
+    },
+    "proud": {
+      "fps": 2,
+      "loop": true,
+      "static": true,
+      "priority": 2,
+      "pose": true
+    },
+    "hip": {
+      "fps": 2,
+      "loop": true,
+      "static": true,
+      "priority": 2,
+      "pose": true
+    },
+    "think": {
+      "fps": 2,
+      "loop": true,
+      "static": true,
+      "priority": 2,
+      "pose": true
+    },
+    "cool": {
+      "fps": 2,
+      "loop": true,
+      "static": true,
+      "priority": 2,
+      "pose": true
+    }
+  },
+  "poses": [
+    { "state": "proud", "label": "傲娇 · 抱胸盘腿" },
+    { "state": "hip", "label": "叉腰 · 气场全开" },
+    { "state": "think", "label": "思考 · 托腮出神" },
+    { "state": "cool", "label": "装酷 · 墨镜上线" }
+  ]
+}

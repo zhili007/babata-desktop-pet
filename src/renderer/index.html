@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    /* 中文手写艺术体：随工程打包，不依赖系统字体（SIL OFL 马善政毛笔楷书） */
+    @font-face {
+      font-family: "PetHand";
+      src: url("./fonts/MaShanZheng-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent; overflow: hidden; user-select: none;
+      cursor: default;
+    }
+    /* 光标：默认箭头 → 轮廓内手型 → 拖动中抓握手型。
+       用通配继承压住 img/canvas 的默认光标，且只在跨轮廓边界时切 class，切换不闪烁。 */
+    body.hovering, body.hovering * { cursor: pointer !important; }
+    body.dragging, body.dragging * { cursor: grabbing !important; }
+    #pet, .layer, #fx { cursor: inherit; -webkit-user-drag: none; }
+    #stage { position: relative; width: 100%; height: 100%; }
+    /* 形象缩到 60%，气泡与逾期角标保持原尺寸，避免长文案被裁 */
+    #pet { position: absolute; inset: 0; transform: scale(0.6); transform-origin: center bottom; transition: transform 120ms ease; }
+    #pet.pressed { transform: scale(0.56); }
+    .layer {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      /* 逐帧动画走硬切，禁止 opacity 淡入淡出（淡入淡出才是"闪动太假"的根因） */
+      object-fit: contain; image-rendering: auto;
+      transition: filter 180ms linear;
+    }
+    .layer.hidden { opacity: 0; }
+    #pet.grab-hint .layer { filter: drop-shadow(0 0 6px rgba(80,210,255,0.9)); }
+    #bubble {
+      /* 贴近形象：以底边锚定在头部上方，文字向上生长，而不是钉在窗口顶部 */
+      /* 底边上移：长文案向上生长，绝不向下压到形象头部 */
+      position: absolute; left: 50%; bottom: 60%; transform: translateX(-50%);
+      width: 90%; max-height: 34%;
+      display: block;
+      background: linear-gradient(95deg, #ff2d55 0%, #ff7a00 48%, #ffd60a 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      border: 0; border-radius: 0; box-shadow: none;
+      padding: 0 2px;
+      font: 14px/1.55 "PetHand", "Segoe Script", "KaiTi", cursive;
+      /* 白色细描边 + 深色投影：亮/暗壁纸上彩色字都清晰，且不引入底色块 */
+      -webkit-text-stroke: 0.6px rgba(255,255,255,0.92);
+      filter: drop-shadow(0 1px 2px rgba(12,18,48,0.85)) drop-shadow(0 0 4px rgba(12,18,48,0.45));
+      opacity: 0; transition: opacity 200ms linear;
+      pointer-events: none; text-align: center;
+      white-space: normal; word-break: break-word; overflow: hidden;
+    }
+    #bubble.show { opacity: 1; }
+    /* 卡片类提醒换成青蓝→亮紫渐变，与待办轮播区分，同样只有文字 */
+    #bubble.card { background: linear-gradient(95deg, #12d8fa 0%, #4f7cff 55%, #b06cff 100%);
+                   -webkit-background-clip: text; background-clip: text; }
+    #badge {
+      position: absolute; right: 6%; bottom: 7%; z-index: 3;
+      min-width: 16px; height: 16px; line-height: 16px; padding: 0 3px;
+      border-radius: 9px; background: #e5484d; color: #fff;
+      font: 11px/16px -apple-system, "PingFang SC", sans-serif; text-align: center;
+      box-shadow: 0 0 6px rgba(229,72,77,0.8); display: none;
+    }
+    #badge.show { display: block; }
+    /* 增量：粒子/飘字覆盖层，位于形象之上、气泡之下，不参与命中判定 */
+    #fx { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+          pointer-events: none; background: transparent; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="pet">
+      <img id="frameA" class="layer" draggable="false" />
+      <img id="frameB" class="layer hidden" draggable="false" />
+    </div>
+    <div id="badge"></div>
+    <canvas id="fx"></canvas>
+    <div id="bubble"></div>
+  </div>
+  <script src="./fx.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./assistant-ui.js"></script>
+</body>
+</html>

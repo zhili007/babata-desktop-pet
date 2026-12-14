@@ -1,0 +1,39 @@
+# 依赖与构建产物
+node_modules/
+release/
+dist/
+out/
+*.log
+
+# 运行时状态（配置、缓存、截图、门禁日志、Electron userData）
+runtime/
+.gate.log
+g4-evidence.png
+g4-*.png
+pet-capture.png
+
+# 本地私有配置（含自定义工作台地址/令牌），只提交 example
+config/assistant.json
+config/workbench.json
+*.local.json
+
+# Electron / 打包缓存
+*.asar
+.electron-builder/
+electron-builder.env
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# 测试/取证临时产物
+_gen/
+_refs/
+_source/
+*.evidence.json
+_diag_*.txt

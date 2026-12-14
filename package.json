@@ -1,0 +1,44 @@
+{
+  "name": "babata-desktop-pet",
+  "productName": "巴巴塔桌面宠物助手",
+  "version": "1.1.0",
+  "description": "跨平台 Electron 桌面宠物助手：帧动画桌宠 + 工作台待办 / 铝价 / 天气节日播报，支持 Windows 与 macOS",
+  "main": "src/main.js",
+  "license": "MIT",
+  "private": false,
+  "author": "zhili007",
+  "homepage": "https://github.com/zhili007/babata-desktop-pet#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhili007/babata-desktop-pet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhili007/babata-desktop-pet/issues"
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "桌宠",
+    "todo",
+    "workbench",
+    "macos",
+    "windows"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "check": "node scripts/check.js",
+    "dist:mac": "electron-builder --config electron-builder.config.js --mac",
+    "dist:win": "electron-builder --config electron-builder.config.js --win",
+    "pack": "electron-builder --config electron-builder.config.js --dir"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "lunar-javascript": "^1.7.9"
+  }
+}

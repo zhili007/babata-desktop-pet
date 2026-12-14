@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "apiBase": "http://127.0.0.1:8900",
+  "timeoutMs": 6000,
+  "endpoints": {
+    "todos": "/api/todos",
+    "alu": "/api/alu",
+    "morningReport": "/api/morning-report",
+    "industryReport": "/api/industry-report"
+  },
+  "headers": {}
+}

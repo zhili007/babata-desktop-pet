@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "language": "zh",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "fps": 4,
+      "loop": true,
+      "static": true,
+      "priority": 0
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "priority": 1,
+      "moveSpeed": 60
+    },
+    "drag": {
+      "fps": 6,
+      "loop": true,
+      "priority": 2
+    },
+    "drop": {
+      "fps": 8,
+      "loop": false,
+      "priority": 3,
+      "next": "idle"
+    },
+    "sleep": {
+      "fps": 2,
+      "loop": true,
+      "priority": -1
+    },
+    "greet": {
+      "fps": 4,
+      "loop": false,
+      "priority": 4,
+      "next": "idle"
+    },
+    "interact": {
+      "fps": 6,
+      "loop": false,
+      "priority": 4,
+      "next": "idle"
+    }
+  },
+  "bubble": {
+    "enabled": true,
+    "showMs": 4200
+  },
+  "behaviors": {
+    "idleTimeoutSec": 0,
+    "idleBubbleSec": 0,
+    "sleepAutoWakeSec": 0,
+    "walkProbPerMinute": 0,
+    "expressionIntervalSec": 38,
+    "screenEdge": "bounce",
+    "transition": {
+      "type": "crossfade",
+      "ms": 180
+    },
+    "persist": {
+      "position": true,
+      "size": true,
+      "settings": true
+    }
+  }
+}

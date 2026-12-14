@@ -1,0 +1,18 @@
+{
+  "apiBase": "http://127.0.0.1:8900",
+  "city": "深圳",
+  "latitude": 22.5431,
+  "longitude": 114.0579,
+  "timezone": "Asia/Shanghai",
+  "dailyReportTime": "08:30",
+  "summaryTime": "09:00",
+  "aluWindowStart": "11:45",
+  "aluWindowEnd": "12:10",
+  "aluAlertThreshold": 300,
+  "todoRotateMs": 15000,
+  "todoRefreshMs": 60000,
+  "schedulerTickMs": 30000,
+  "focusIntervalMin": 50,
+  "quietHours": [["12:00", "13:30"], ["22:00", "08:00"]],
+  "requestTimeoutMs": 6000
+}

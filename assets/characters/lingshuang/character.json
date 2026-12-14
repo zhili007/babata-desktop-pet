@@ -1,0 +1,27 @@
+{
+  "id": "lingshuang",
+  "displayName": "灵霜",
+  "description": "白毛蓝纹、冰蓝大眼、额头带青蓝灵纹的温柔机敏灵猫助手。",
+  "canvas": {
+    "width": 192,
+    "height": 208
+  },
+  "dragMode": "frames",
+  "look": {
+    "mode": "frames",
+    "frames": 16
+  },
+  "animations": {
+    "idle": {
+      "fps": 4,
+      "loop": true,
+      "static": true,
+      "priority": 0
+    },
+    "drag": {
+      "fps": 10,
+      "loop": true,
+      "priority": 2
+    }
+  }
+}
