@@ -64,6 +64,20 @@
 | **展翼飞行**：拖动时沿侧边飞行，松手惯性滑行，双翼张开。 | ![巴巴塔展翼飞行](docs/images/05-babata-fly.jpg) |
 | **傲娇抱胸 + 气泡**：`proud` 姿态，抱胸盘腿并配幽默文案。 | ![巴巴塔傲娇抱胸](docs/images/06-babata-proud-quip.jpg) |
 
+### 内置状态帧总览
+
+项目自带的原始透明帧（位于 `assets/characters/<id>/pet/<state>/`）覆盖全部状态，这些就是桌宠实际播放的素材，可直接作为定制参考或替换对象。
+
+**巴巴塔 · 11 组状态帧**（`idle / walk / drag / drop / sleep / greet / interact / proud / hip / think / cool`）：
+
+![巴巴塔状态帧总览](docs/images/07-babata-states-overview.png)
+
+**灵霜 · 7 组状态帧**（`idle / walk / drag / drop / sleep / greet / interact`）：
+
+![灵霜状态帧总览](docs/images/08-lingshuang-states-overview.png)
+
+> 每个状态为多帧序列（巴巴塔每状态 2 帧、灵霜每状态 4–8 帧），运行时硬切播放；`idle` 为静态帧不闪动，`proud/hip/think/cool` 为自动轮换姿态。
+
 ### 按图片定制桌宠外观
 
 > **桌宠支持根据图片进行定制。** 你可以参考上面的形态图片，上传或替换自己的图片，定制属于自己的桌宠外观——形象、姿态、台词与气泡文案均可替换。
